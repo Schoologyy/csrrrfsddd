@@ -1,0 +1,22 @@
+const http = require('http');
+const httpProxy = require('http-proxy');
+
+const proxy = httpProxy.createProxyServer({});
+
+const server = http.createServer((req, res) => {
+  const target = 'https://picsum.photos'; // Replace with your actual image server
+
+  // Optional: Add CORS headers if needed
+  res.setHeader('Access-Control-Allow-Origin', '*');
+
+  proxy.web(req, res, { target }, (err) => {
+    res.writeHead(500, { 'Content-Type': 'text/plain' });
+    res.end('Something went wrong with the proxy.');
+  });
+});
+
+const PORT = 3000;
+server.listen(PORT, () => {
+  console.log(`Proxy server listening on port ${PORT}`);
+});
+
